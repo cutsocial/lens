@@ -30,7 +30,7 @@
     "ajv-formats": "^3.0.1",
     "codemirror": "^6.0.2",
     "firebase": "^12.19.0",
-    "gh-pages": "^5.0.0",
+    "gh-pages": "^6.3.0",
     "i18next": "^19.3.4",
     "i18next-xhr-backend": "^3.2.2",
     "jsonc-parser": "^3.3.1",
