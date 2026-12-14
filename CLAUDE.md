@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Vite 6, React 18, MUI v5, Node 20 per `.nvmrc`. No linter. Tests use Node's built-in runner (`npm test`, files `src/**/*.test.js`); so far only `src/multiplayer/` has them. Source files keep JSX in `.js` files; `vite.config.js` tells esbuild to parse them as JSX.
+Vite 6, React 18, MUI v5, Node 24 per `.nvmrc`. No linter. Tests use Node's built-in runner (`npm test`, files `src/**/*.test.js`); so far only `src/multiplayer/` has them. Source files keep JSX in `.js` files; `vite.config.js` tells esbuild to parse them as JSX.
 
 - `npm start` — Vite dev server at http://localhost:3000.
 - `npm run build` — production build into `build/`. `npm run preview` serves it locally.
