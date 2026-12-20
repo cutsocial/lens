@@ -1,0 +1,86 @@
+# Dependabot version updates for Lens.
+# Docs: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Two ecosystems exist in this repo:
+#   - npm (package.json + package-lock.json at the root)
+#   - GitHub Actions (.github/workflows/*.yml)
+# The Python browser tests in scripts/e2e have no requirements file, so there
+# is nothing for Dependabot to track there.
+
+version: 2
+
+updates:
+  # ---------------------------------------------------------------- npm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Wait a few days after a release before proposing it: most compromised
+    # or broken npm releases are pulled within that window. Security updates
+    # ignore cooldown and still arrive immediately.
+    cooldown:
+      default-days: 5
+      semver-major-days: 14
+    open-pull-requests-limit: 10
+
+    # Majors that are deliberately pinned (see CLAUDE.md). Each one is a
+    # migration, not a routine bump, so Dependabot should not open PRs for
+    # them. Minor and patch updates (and security fixes) still come through.
+    ignore:
+      # React 18 is the documented target, and react-markdown v4 only
+      # runs on it through the `overrides` entry in package.json.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      # MUI v5 is the documented target (v6+ changes theming/RTL setup).
+      - dependency-name: "@mui/*"
+        update-types: ["version-update:semver-major"]
+      # react-markdown v4 is the reason src/polyfills.js and the `path`
+      # alias exist; upgrading it is a planned change, not a bump.
+      - dependency-name: "react-markdown"
+        update-types: ["version-update:semver-major"]
+      # HashRouter / <Switch> routes in src/router.js are v5 API.
+      - dependency-name: "react-router-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-i18next"
+        update-types: ["version-update:semver-major"]
+
+    groups:
+      # Security fixes in one PR instead of one per transitive package.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+      # Packages that must move together.
+      codemirror:
+        patterns: ["codemirror", "@codemirror/*"]
+        update-types: ["minor", "patch"]
+      mui-emotion:
+        patterns: ["@mui/*", "@emotion/*", "stylis", "stylis-plugin-rtl"]
+        update-types: ["minor", "patch"]
+      react:
+        patterns: ["react", "react-dom", "react-dnd*"]
+        update-types: ["minor", "patch"]
+      build-tools:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+
+      # Everything else that is non-breaking, in one weekly PR.
+      # Majors are left ungrouped so each gets its own PR and can be
+      # reviewed (and reverted) on its own.
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  # ------------------------------------------------------- GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
