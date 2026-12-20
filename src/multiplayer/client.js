@@ -86,7 +86,9 @@ async function connectFirebase() {
 }
 
 async function connectDev() {
-  const uid = `dev${Math.random().toString(36).slice(2, 10)}`;
+  const bytes = new Uint8Array(8);
+  globalThis.crypto.getRandomValues(bytes);
+  const uid = `dev${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
   const token = `dev-${uid}`;
   return {
     uid,
