@@ -7,8 +7,13 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "public/**"
+      - "index.html"
+      - "vite.config.js"
       - "package.json"
       - "package-lock.json"
+      - ".nvmrc"
+      - ".github/workflows/tests.yml"
   push:
     branches: [master]
     paths:
@@ -25,3 +30,6 @@ jobs:
           node-version-file: ".nvmrc"
       - run: npm ci
       - run: npm test
+      # Catches dependency bumps that break the production bundle (imports,
+      # ESM-only packages) before they reach the deploy on master.
+      - run: npm run build

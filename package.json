@@ -54,6 +54,7 @@
   "overrides": {
     "react-markdown": {
       "react": "$react"
-    }
+    },
+    "trim": "1.0.1"
   }
 }
