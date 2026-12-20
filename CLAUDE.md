@@ -20,7 +20,7 @@ Lens is a client-only SPA that renders a **study** described by a JSON file, the
 
 - `src/router.js` uses `HashRouter`: `/#/:studyId/:lang` → `Study`; `/#/:studyId` → `LanguageSelector`; `/` → `About`.
 - `src/study.js` is the orchestrator. It fetches `public/experiments/{studyId}.json` at runtime, then steps through `experiment.views` by index, holding `responses`, `progress`, and `currentViewIndex` in local state. When the last view is done it renders `Submission` instead.
-- Language (`en`, `fa`, `ar`) comes from the URL; `languages[lang].direction` picks the RTL or LTR MUI theme (`src/utils/theme.js`). Add new languages in `src/utils/i18n.js` **and** `public/locales/{lang}.json`. Locale files are fetched by `i18next-xhr-backend`, not bundled, and `keySeparator` is `false`, so keys like `income.self.q` are flat strings.
+- Language (`en`, `fa`, `ar`) comes from the URL; `languages[lang].direction` picks the RTL or LTR MUI theme (`src/utils/theme.js`). Add new languages in `src/utils/i18n.js` **and** `public/locales/{lang}.json`. Locale files are fetched by `i18next-http-backend`, not bundled, and `keySeparator` is `false`, so keys like `income.self.q` are flat strings.
 - Experiment JSON strings (`text`, `choices`, `questions`, …) are mostly **i18n keys**, resolved with `t()`. Plain text like `"Thanks!"` falls through as the key itself.
 - `src/submission.js` (via `src/utils/useSubmission.js`) POSTs `{...submission, submissionId}` to `https://server.cut.social/api/v1/{studyId}/responses`. It retries with backoff (up to 5 attempts, `submissionId` prevents double-counting) and still shows the completion note if all attempts fail. Participant data and Prolific IDs must not be sent to Google Analytics; only error events are.
 

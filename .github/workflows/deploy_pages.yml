@@ -5,6 +5,10 @@ on:
     branches: [master]
   workflow_dispatch:
 
+# The deploy step pushes the built site to the gh-pages branch.
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
