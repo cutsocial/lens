@@ -18,7 +18,7 @@
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lint": "^6.9.8",
     "@codemirror/state": "^6.7.6",
-    "@codemirror/view": "^6.44.3",
+    "@codemirror/view": "^6.44.4",
     "@emotion/cache": "^11.13.1",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
